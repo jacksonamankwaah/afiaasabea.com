@@ -106,3 +106,57 @@ document.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("cl
   btn.textContent = "Copied";
   setTimeout(() => { btn.textContent = label; }, 1800);
 }));
+
+/* YouTube videos: load as they near the screen, play (muted) when scrolled into view, pause when scrolled away */
+const videoBoxes = [...document.querySelectorAll(".video-frame[data-video-id]")];
+let ytLoading = false, ytReady = false;
+const waiting = [];
+function makePlayer(box) {
+  const holder = document.createElement("div");
+  box.innerHTML = "";
+  box.appendChild(holder);
+  let ready = false, visible = false;
+  const player = new YT.Player(holder, {
+    videoId: box.dataset.videoId,
+    playerVars: { mute: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+    events: { onReady: () => { ready = true; if (visible) player.playVideo(); } }
+  });
+  const btn = document.createElement("button");
+  btn.className = "unmute";
+  btn.textContent = "Tap for sound";
+  btn.addEventListener("click", () => { player.unMute(); player.setVolume(100); player.playVideo(); btn.remove(); });
+  box.appendChild(btn);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!ready) return;
+    visible ? player.playVideo() : player.pauseVideo();
+  }, { threshold: 0.5 }).observe(box);
+}
+function loadYouTube() {
+  if (ytLoading) return;
+  ytLoading = true;
+  window.onYouTubeIframeAPIReady = () => { ytReady = true; waiting.splice(0).forEach(makePlayer); };
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(s);
+}
+const videoLoader = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  videoLoader.unobserve(en.target);
+  if (ytReady) makePlayer(en.target); else { waiting.push(en.target); loadYouTube(); }
+}), { rootMargin: "400px" });
+videoBoxes.forEach(b => videoLoader.observe(b));
+
+/* More section: tap a video card to play it (thumbnail first, saves data on mobile) */
+const cards = [...document.querySelectorAll(".vcard")];
+cards.forEach(card => {
+  const id = card.dataset.videoId;
+  card.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+  const poster = card.innerHTML;
+  card.addEventListener("click", e => {
+    if (!e.target.closest(".vbtn")) return;
+    cards.forEach(c => { if (c !== card && c.classList.contains("playing")) { c.classList.remove("playing"); c.innerHTML = poster; } });
+    card.classList.add("playing");
+    card.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Afia Asabea video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+});
