@@ -35,7 +35,7 @@ body.menu-open .menu-btn span:last-child { transform: translateY(-4.5px) rotate(
 .menu { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; padding: 0 28px; background: linear-gradient(160deg, #070640, #2c1a6e 60%, #7a2a58); clip-path: circle(0 at calc(100% - 42px) 38px); visibility: hidden; transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), visibility 0s .8s; }
 body.menu-open .menu { clip-path: circle(150% at calc(100% - 42px) 38px); visibility: visible; transition-delay: 0s; }
 .menu li { overflow: hidden; }
-.menu a { display: block; padding: 7px 0; font-weight: 600; font-size: clamp(1.6rem, 7.5vw, 2.4rem); line-height: 1.2; transform: translateY(110%); transition: transform .8s var(--ease), color .3s; }
+.menu a { display: block; padding: 6px 0; font-weight: 600; font-size: clamp(1.6rem, 7.5vw, 2.4rem); line-height: 1.2; transform: translateY(110%); transition: transform .8s var(--ease), color .3s; }
 body.menu-open .menu a { transform: none; }
 body.menu-open .menu li:nth-child(1) a { transition-delay: .25s; }
 body.menu-open .menu li:nth-child(2) a { transition-delay: .31s; }
@@ -43,6 +43,7 @@ body.menu-open .menu li:nth-child(3) a { transition-delay: .37s; }
 body.menu-open .menu li:nth-child(4) a { transition-delay: .43s; }
 body.menu-open .menu li:nth-child(5) a { transition-delay: .49s; }
 body.menu-open .menu li:nth-child(6) a { transition-delay: .55s; }
+body.menu-open .menu li:nth-child(7) a { transition-delay: .61s; }
 .menu a:hover { color: var(--gold); }
 
 /* Hero */
@@ -98,19 +99,37 @@ body.loaded .lede, body.loaded .hero .actions { opacity: 1; }
 .c-teal   { --wm: url("images/afia-teal.jpg");  background: linear-gradient(160deg, #eef6f3, #dbece6); }
 .c-pink   { --wm: url("images/afia-pink.jpg");  background: linear-gradient(160deg, #fbf0f2, #f2dde3); }
 .c-amber  { --wm: url("images/afia-hero.jpg");  background: linear-gradient(160deg, #fcf3e8, #f4e1cc); }
-.c-indigo { --wm: url("images/afia-blue.jpg");  background: linear-gradient(160deg, #f3f0f9, #e4ddf1); }
-.c-violet { --wm: url("images/afia-teal.jpg");  background: linear-gradient(160deg, #f5f3ea, #e8e4d2); }
+.c-indigo { --wm: url("images/afia-print.jpg");  background: linear-gradient(160deg, #f3f0f9, #e4ddf1); }
+.c-sand   { --wm: url("images/afia-pink.jpg");  background: linear-gradient(160deg, #f8f4ec, #ece3d3); }
+.c-violet { --wm: url("images/afia-hero.jpg");  background: linear-gradient(160deg, #f5f3ea, #e8e4d2); }
 .inner { max-width: 640px; margin: 0 auto; }
 .panel { color: var(--ink); }
 .panel h2 { font-weight: 700; font-size: clamp(1.9rem, 8.5vw, 2.8rem); line-height: 1.15; margin-bottom: 12px; letter-spacing: -.02em; }
-.panel p { max-width: 42ch; color: rgba(31, 35, 71, .82); }
-.panel .actions { margin-top: 26px; }
-.video-slot { margin-top: 26px; aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 16px; text-align: center; border: 2px dashed rgba(31, 35, 71, .3); border-radius: 22px; background: rgba(255, 255, 255, .6); color: rgba(31, 35, 71, .7); }
-.events { margin-top: 26px; display: grid; gap: 12px; }
-.events li { display: flex; gap: 16px; align-items: center; padding: 16px; border-radius: 20px; background: rgba(255, 255, 255, .72); box-shadow: 0 6px 18px rgba(31, 35, 71, .08); }
-.events time { min-width: 52px; text-align: center; font-weight: 700; line-height: 1.2; color: #9b6a12; }
-.events strong, .events span { display: block; }
-.events span { font-size: .9rem; opacity: .85; }
+.panel p { max-width: 46ch; margin-bottom: 12px; color: rgba(31, 35, 71, .82); }
+.panel .actions { margin-top: 22px; }
+.panel h3 { margin-top: 34px; font-weight: 600; font-size: 1.15rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 20px; }
+.chips li { padding: 6px 16px; border-radius: 999px; background: rgba(255, 255, 255, .75); font-weight: 600; font-size: .85rem; color: #2a3a8f; }
+.panel .pull { margin-top: 20px; padding-left: 16px; border-left: 3px solid #d9a63a; font-weight: 500; font-size: 1.05rem; color: var(--ink); }
+
+/* Songs and social handles */
+.songs, .handles { margin-top: 24px; display: grid; gap: 12px; }
+.song, .handle { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; background: rgba(255, 255, 255, .74); box-shadow: 0 6px 18px rgba(31, 35, 71, .08); transition: transform .4s var(--ease); }
+.song:active, .handle:active { transform: scale(.98); }
+.stext { flex: 1; min-width: 0; }
+.stext strong, .stext small { display: block; }
+.stext small { font-size: .82rem; opacity: .7; }
+.play.sm { flex: none; width: 44px; height: 44px; background: var(--ink); }
+.play.sm::before { margin-left: 3px; border-left: 12px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.listen { padding: 7px 16px; border-radius: 999px; background: linear-gradient(135deg, #f0c35a, #e0a03a); font-weight: 600; font-size: .85rem; }
+.hicon { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
+.hicon svg { width: 24px; height: 24px; fill: #fff; }
+.hicon svg.stroke { fill: none; stroke: #fff; stroke-width: 2; }
+.hicon svg .dot { fill: #fff; stroke: none; }
+.hicon.ig { background: linear-gradient(45deg, #f09433, #dc2743 55%, #8134af); }
+.hicon.fb { background: #1877f2; }
+.hicon.tt { background: #111; }
+.hicon.yt { background: #e62117; }
 
 /* Donations */
 .pay-cards { margin-top: 28px; display: grid; gap: 16px; }
