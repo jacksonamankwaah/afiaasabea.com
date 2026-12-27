@@ -160,3 +160,18 @@ cards.forEach(card => {
     card.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Afia Asabea video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   });
 });
+
+/* Uploaded videos: play (muted) when half on screen, pause when scrolled away, tap for sound */
+document.querySelectorAll(".video-frame video").forEach(video => {
+  const box = video.parentElement;
+  video.muted = true;
+  const btn = document.createElement("button");
+  btn.className = "unmute";
+  btn.textContent = "Tap for sound";
+  btn.addEventListener("click", () => { video.muted = false; video.play().catch(() => {}); btn.remove(); });
+  box.appendChild(btn);
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  }, { threshold: 0.5 }).observe(box);
+});
